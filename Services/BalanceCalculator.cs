@@ -10,7 +10,7 @@ public static class BalanceCalculator
         IEnumerable<Expense> expenses,
         Func<decimal, string, decimal> convert)
     {
-        var balances = people.ToDictionary(person => person, _ => 0m);
+        var balances = people.ToDictionary(person => person, person => new Balance(person, 0m));
 
         foreach (var expense in expenses)
         {
@@ -31,7 +31,7 @@ public static class BalanceCalculator
         }
 
         return balances
-            .Select(item => new Balance(item.Key, decimal.Round(item.Value, 2)))
+            .Select(item => item.Value with { Amount = decimal.Round(item.Value.Amount, 2) })
             .OrderByDescending(balance => balance.Amount)
             .ToList();
     }
