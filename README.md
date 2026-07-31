@@ -34,7 +34,7 @@ labelled offline demonstration rates.
 - Add, edit, and delete shared expenses.
 - Select exactly which travellers share an expense.
 - Record expenses in ZAR, USD, EUR, GBP, AUD, CAD or JPY.
-- Convert totals, balances, settlements, and budgets into a selected currency.
+- Convert totals, balances, settlements and budgets into a selected currency.
 - Calculate how much each traveller owes or should receive.
 - Produce a concise payer-to-recipient settlement plan.
 - Save holiday data locally in SQLite.
@@ -113,7 +113,7 @@ This keeps the money-engine code concise while returning a new immutable
 
 ## Local storage
 
-Fair Share stores holidays, travellers, budgets, expenses, and split
+Fair Share stores holidays, travellers, budgets, expenses and split
 participants in a SQLite database created at:
 
 ```text
