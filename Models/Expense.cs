@@ -1,5 +1,6 @@
 namespace FairShare.Models;
 
+// Stores one purchase together with its payer and the people sharing its cost.
 public sealed class Expense
 {
     public Guid Id { get; init; } = Guid.NewGuid();

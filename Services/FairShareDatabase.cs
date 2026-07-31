@@ -5,6 +5,7 @@ using Microsoft.Data.Sqlite;
 
 namespace FairShare.Services;
 
+// Provides SQLite persistence for holidays, travellers, expenses, and shares.
 public sealed class FairShareDatabase
 {
     private readonly string _connectionString;
@@ -20,6 +21,7 @@ public sealed class FairShareDatabase
 
     public void Initialize()
     {
+        // CREATE IF NOT EXISTS makes startup safe for new and returning users.
         using var connection = Open();
         using var command = connection.CreateCommand();
         command.CommandText = """
@@ -59,6 +61,7 @@ public sealed class FairShareDatabase
 
     public List<ExpenseGroup> LoadGroups()
     {
+        // Rebuild complete holiday objects from their related database tables.
         using var connection = Open();
         var groups = new List<ExpenseGroup>();
 
@@ -89,6 +92,7 @@ public sealed class FairShareDatabase
 
     public void SaveGroups(IEnumerable<ExpenseGroup> groups)
     {
+        // A transaction prevents partially saved groups if any insert fails.
         using var connection = Open();
         using var transaction = connection.BeginTransaction();
         Execute(connection, transaction, "DELETE FROM ExpenseShares; DELETE FROM Expenses; DELETE FROM People; DELETE FROM Groups;");
@@ -133,6 +137,7 @@ public sealed class FairShareDatabase
 
     private static Dictionary<Guid, Person> LoadPeople(SqliteConnection connection, ExpenseGroup group)
     {
+        // The lookup reconnects expenses and shares to the same Person objects.
         using var command = connection.CreateCommand();
         command.CommandText = "SELECT Id, Name FROM People WHERE GroupId = $groupId ORDER BY rowid;";
         command.Parameters.AddWithValue("$groupId", group.Id.ToString());
@@ -200,6 +205,7 @@ public sealed class FairShareDatabase
 
     private SqliteConnection Open()
     {
+        // Foreign-key enforcement must be enabled for every SQLite connection.
         var connection = new SqliteConnection(_connectionString);
         connection.Open();
         using var command = connection.CreateCommand();

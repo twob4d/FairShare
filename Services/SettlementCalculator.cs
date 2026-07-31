@@ -2,6 +2,7 @@ using FairShare.Models;
 
 namespace FairShare.Services;
 
+// Matches debtors with creditors to produce a short list of payments.
 public static class SettlementCalculator
 {
     public static IReadOnlyList<Settlement> Calculate(IEnumerable<Balance> balances)
@@ -21,6 +22,7 @@ public static class SettlementCalculator
         var creditorIndex = 0;
         var debtorIndex = 0;
 
+        // Pay the largest remaining debts until no unsettled balance remains.
         while (creditorIndex < creditors.Count && debtorIndex < debtors.Count)
         {
             var creditor = creditors[creditorIndex];
@@ -38,4 +40,3 @@ public static class SettlementCalculator
         return settlements;
     }
 }
-

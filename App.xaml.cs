@@ -5,7 +5,7 @@ using System.Windows;
 namespace FairShare
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// Application entry point; shared colours and control styles live in App.xaml.
     /// </summary>
     public partial class App : Application
     {

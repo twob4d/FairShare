@@ -4,6 +4,7 @@ using System.Text.Json.Serialization;
 
 namespace FairShare.Services;
 
+// Fetches live rates and converts amounts between supported currencies.
 public sealed class ExchangeRateService
 {
     private readonly HttpClient _httpClient;
@@ -26,6 +27,7 @@ public sealed class ExchangeRateService
         CancellationToken cancellationToken = default)
     {
         baseCurrency = baseCurrency.Trim().ToUpperInvariant();
+        // Keep the application usable when no live API key is configured.
         if (string.IsNullOrWhiteSpace(apiKey))
         {
             UseFallbackRates(baseCurrency);
@@ -66,6 +68,7 @@ public sealed class ExchangeRateService
 
     public decimal Convert(decimal amount, string fromCurrency, string toCurrency)
     {
+        // No calculation is needed when both currency codes match.
         if (fromCurrency.Equals(toCurrency, StringComparison.OrdinalIgnoreCase))
         {
             return amount;
@@ -83,6 +86,7 @@ public sealed class ExchangeRateService
 
     private void UseFallbackRates(string baseCurrency)
     {
+        // These approximate rates support offline demonstrations only.
         var zarRates = new Dictionary<string, decimal>(StringComparer.OrdinalIgnoreCase)
         {
             ["ZAR"] = 1m,
@@ -135,4 +139,3 @@ public sealed class ExchangeRateService
 }
 
 public sealed record RateRefreshResult(bool Success, string Message);
-

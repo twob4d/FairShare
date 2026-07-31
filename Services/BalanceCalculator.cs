@@ -2,6 +2,7 @@ using FairShare.Models;
 
 namespace FairShare.Services;
 
+// Calculates how much each traveller should receive or pay after all expenses.
 public static class BalanceCalculator
 {
     public static IReadOnlyList<Balance> Calculate(
@@ -18,6 +19,7 @@ public static class BalanceCalculator
                 continue;
             }
 
+            // Convert first so every balance uses the selected display currency.
             var converted = convert(expense.Amount, expense.Currency);
             balances[expense.PaidBy] += converted;
             var share = converted / expense.SharedBy.Count;
@@ -34,4 +36,3 @@ public static class BalanceCalculator
             .ToList();
     }
 }
-

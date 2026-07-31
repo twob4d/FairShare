@@ -1,5 +1,6 @@
 namespace FairShare.Models;
 
+// Keeps the travellers, expenses, and budget for one holiday together.
 public sealed class ExpenseGroup
 {
     public Guid Id { get; init; } = Guid.NewGuid();

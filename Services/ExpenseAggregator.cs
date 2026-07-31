@@ -2,6 +2,7 @@ using FairShare.Models;
 
 namespace FairShare.Services;
 
+// Groups converted expense totals by category for the budget charts.
 public static class ExpenseAggregator
 {
     public static IReadOnlyDictionary<string, decimal> ByCategory(
@@ -13,4 +14,3 @@ public static class ExpenseAggregator
                 group => group.Key,
                 group => group.Sum(expense => convert(expense.Amount, expense.Currency)));
 }
-

@@ -9,6 +9,7 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
+        <!-- Left navigation and active-holiday controls. -->
         <Border Grid.Column="0" Background="{DynamicResource SurfaceBrush}"
                 BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
             <Grid Margin="20">
@@ -54,6 +55,7 @@
             </Grid>
         </Border>
 
+        <!-- Main page header and switchable content area. -->
         <Grid Grid.Column="1">
             <Grid.RowDefinitions>
                 <RowDefinition Height="78"/>
@@ -81,6 +83,7 @@
             <ScrollViewer Grid.Row="1" Background="{DynamicResource WindowBrush}"
                           VerticalScrollBarVisibility="Auto">
                 <Grid Margin="28">
+                    <!-- Overview cards, charts, balances, and recent activity. -->
                     <Grid x:Name="DashboardPanel">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -138,6 +141,7 @@
                         </Border>
                     </Grid>
 
+                    <!-- Expense editor and complete expense history. -->
                     <Grid x:Name="ExpensesPanel" Visibility="Collapsed">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="360"/>
@@ -182,6 +186,7 @@
                         </Border>
                     </Grid>
 
+                    <!-- Calculated balances and payment instructions. -->
                     <Grid x:Name="BalancesPanel" Visibility="Collapsed">
                         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
                         <Border Style="{StaticResource Card}" Margin="0,0,10,0">
@@ -205,6 +210,7 @@
                         </Border>
                     </Grid>
 
+                    <!-- Budget configuration and category breakdown. -->
                     <Grid x:Name="BudgetPanel" Visibility="Collapsed">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <Border Style="{StaticResource Card}" Margin="0,0,10,0">
@@ -233,6 +239,7 @@
                         </Border>
                     </Grid>
 
+                    <!-- Currency, appearance, and live-rate settings. -->
                     <Grid x:Name="SettingsPanel" Visibility="Collapsed">
                         <Border Style="{StaticResource Card}" MaxWidth="650" HorizontalAlignment="Left" VerticalAlignment="Top">
                             <StackPanel>
@@ -250,6 +257,7 @@
                         </Border>
                     </Grid>
 
+                    <!-- Holiday and traveller management. -->
                     <Grid x:Name="GroupsPanel" Visibility="Collapsed">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="340"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <Border Style="{StaticResource Card}" Margin="0,0,10,0">

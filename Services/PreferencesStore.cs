@@ -4,6 +4,7 @@ using FairShare.Models;
 
 namespace FairShare.Services;
 
+// Reads and writes lightweight UI preferences outside the main database.
 public sealed class PreferencesStore
 {
     private readonly string _filePath = Path.Combine(
@@ -13,6 +14,7 @@ public sealed class PreferencesStore
 
     public UserPreferences Load()
     {
+        // Invalid or inaccessible preference files fall back to safe defaults.
         try
         {
             return File.Exists(_filePath)
@@ -27,6 +29,7 @@ public sealed class PreferencesStore
 
     public void Save(UserPreferences preferences)
     {
+        // Preference failures must not prevent the main application from working.
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);

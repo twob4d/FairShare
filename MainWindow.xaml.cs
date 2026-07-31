@@ -10,6 +10,7 @@ namespace FairShare;
 
 public partial class MainWindow : Window
 {
+    // Currency and category choices shared by the expense forms.
     private static readonly string[] Currencies = ["ZAR", "USD", "EUR", "GBP", "AUD", "CAD", "JPY"];
     private static readonly string[] Categories = ["Food", "Transport", "Stay", "Activities", "Shopping", "Other"];
 
@@ -28,6 +29,7 @@ public partial class MainWindow : Window
 
     public MainWindow()
     {
+        // Load saved data before binding controls so the first screen is current.
         InitializeComponent();
         LoadPreferences();
         _database.Initialize();
@@ -44,6 +46,7 @@ public partial class MainWindow : Window
 
     private void LoadPreferences()
     {
+        // Preferences control presentation only; holiday data comes from SQLite.
         var preferences = _preferencesStore.Load();
         _displayCurrency = Currencies.Contains(preferences.DisplayCurrency)
             ? preferences.DisplayCurrency
@@ -61,6 +64,7 @@ public partial class MainWindow : Window
 
     private void SeedData()
     {
+        // Create a blank first holiday only when the database has no saved groups.
         _groups.AddRange(_database.LoadGroups());
         if (_groups.Count == 0)
         {
@@ -79,6 +83,7 @@ public partial class MainWindow : Window
 
     private void ConfigureInputs()
     {
+        // Configure fixed choices once, then bind controls for the active holiday.
         CategoryCombo.ItemsSource = Categories;
         CategoryCombo.SelectedIndex = 0;
 
@@ -99,6 +104,7 @@ public partial class MainWindow : Window
 
     private void RebindGroupInputs()
     {
+        // Rebuild traveller-dependent controls whenever the active holiday changes.
         MemberCountText.Text = $"{_people.Count} traveller{(_people.Count == 1 ? string.Empty : "s")}";
         PaidByCombo.ItemsSource = null;
         PaidByCombo.ItemsSource = _people;
@@ -132,6 +138,7 @@ public partial class MainWindow : Window
 
     private void RefreshAll()
     {
+        // Recalculate every summary from the current in-memory holiday data.
         var balances = BalanceCalculator.Calculate(_people, _expenses, ConvertToDisplay);
         var settlements = SettlementCalculator.Calculate(balances);
         var categoryTotals = ExpenseAggregator.ByCategory(_expenses, ConvertToDisplay);
@@ -167,6 +174,7 @@ public partial class MainWindow : Window
 
     private void RenderExpenses()
     {
+        // Both lists share the same row renderer to keep their content consistent.
         RecentExpensesList.Items.Clear();
         AllExpensesList.Items.Clear();
         ExpenseListSummary.Text = $"{_expenses.Count} entries · {Money(_expenses.Sum(e => ConvertToDisplay(e.Amount, e.Currency)))} total";
@@ -185,6 +193,7 @@ public partial class MainWindow : Window
 
     private Border ExpenseRow(Expense expense)
     {
+        // Expense rows are built in code so converted values update immediately.
         var grid = new Grid();
         grid.ColumnDefinitions.Add(new ColumnDefinition());
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -247,6 +256,7 @@ public partial class MainWindow : Window
 
     private void RenderBalances(IEnumerable<Balance> balances, ItemsControl target, bool compact)
     {
+        // Green values receive money; oranage values still need to pay.
         target.Items.Clear();
         foreach (var balance in balances)
         {
@@ -281,6 +291,7 @@ public partial class MainWindow : Window
 
     private void RenderSettlements(IEnumerable<Settlement> settlements)
     {
+        // Present each settlement as an explicit payer-to-recipient instruction.
         SettlementList.Items.Clear();
         var paymentList = settlements.ToList();
         if (paymentList.Count == 0)
@@ -324,6 +335,7 @@ public partial class MainWindow : Window
 
     private void RenderChart(ItemsControl target, IReadOnlyDictionary<string, decimal> values)
     {
+        // Scale every bar relative to the largest category total.
         target.Items.Clear();
         var max = values.Count == 0 ? 1m : Math.Max(1m, values.Values.Max());
         foreach (var item in values.OrderByDescending(item => item.Value))
@@ -364,6 +376,7 @@ public partial class MainWindow : Window
 
     private void AddExpense_Click(object sender, RoutedEventArgs e)
     {
+        // The same form creates new expenses and saves edits to existing ones.
         ExpenseErrorText.Text = string.Empty;
         if (PaidByCombo.SelectedItem is not Person paidBy ||
             string.IsNullOrWhiteSpace(DescriptionBox.Text) ||
@@ -430,6 +443,7 @@ public partial class MainWindow : Window
 
     private void DeleteExpense_Click(object sender, RoutedEventArgs e)
     {
+        // Require confirmation because deleting changes every balance and chart.
         if (sender is not Button { Tag: Expense expense }) return;
         var result = MessageBox.Show(
             $"Delete “{expense.Description}” for {Money(ConvertToDisplay(expense.Amount, expense.Currency))}?",
@@ -611,6 +625,7 @@ public partial class MainWindow : Window
 
     private void DisplayCurrency_Changed(object sender, SelectionChangedEventArgs e)
     {
+        // Convert budgets as well as expenses so their real-world value is preserved.
         if (_syncingCurrency || sender is not ComboBox combo || combo.SelectedItem is not string currency) return;
         var previousCurrency = _displayCurrency;
         foreach (var group in _groups)
@@ -639,6 +654,7 @@ public partial class MainWindow : Window
 
     private void ApplyTheme()
     {
+        // Dynamic resources update XAML controls without recreating the window.
         SetBrush("WindowBrush", _isDark ? "#D9E5ED" : "#EAF3F8");
         SetBrush("SurfaceBrush", _isDark ? "#15212C" : "#F4F8FB");
         SetBrush("SurfaceAltBrush", _isDark ? "#213343" : "#DCEAF2");
@@ -654,6 +670,7 @@ public partial class MainWindow : Window
 
     private void ShowPanel(Grid panel, string title, string subtitle)
     {
+        // Only one main content panel is visible at a time.
         foreach (var candidate in new[] { DashboardPanel, ExpensesPanel, BalancesPanel, BudgetPanel, SettingsPanel, GroupsPanel })
             candidate.Visibility = candidate == panel ? Visibility.Visible : Visibility.Collapsed;
         PageTitle.Text = title;
