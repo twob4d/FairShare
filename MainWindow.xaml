@@ -124,7 +124,7 @@
                             </Border>
                             <Border Grid.Column="1" Style="{StaticResource Card}" Margin="9,0,0,0">
                                 <StackPanel>
-                                    <TextBlock Text="Who is owed whatdotnet publish FairShare.csproj -c Release -r win-x64 --self-contained true -o publish" FontSize="18" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Who is owed what" FontSize="18" FontWeight="SemiBold"/>
                                     <TextBlock Text="Blue = receives money. Ornage = must pay." Foreground="{DynamicResource MutedTextBrush}" FontSize="12" Margin="0,4,0,14"/>
                                     <ItemsControl x:Name="DashboardBalances"/>
                                 </StackPanel>
