@@ -29,26 +29,26 @@ labelled offline demonstration rates.
 
 ## Main functionality
 
- Create and delete separate holiday groups.
- Add and remove travellers.
- Add, edit, and delete shared expenses.
- Select exactly which travellers share an expense.
- Record expenses in ZAR, USD, EUR, GBP, AUD, CAD or JPY.
- Convert totals, balances, settlements, and budgets into a selected currency.
- Calculate how much each traveller owes or should receive.
- Produce a concise payer-to-recipient settlement plan.
- Save holiday data locally in SQLite.
- Switch between light and dark appearance modes.
+- Create and delete separate holiday groups.
+- Add and remove travellers.
+- Add, edit, and delete shared expenses.
+- Select exactly which travellers share an expense.
+- Record expenses in ZAR, USD, EUR, GBP, AUD, CAD or JPY.
+- Convert totals, balances, settlements, and budgets into a selected currency.
+- Calculate how much each traveller owes or should receive.
+- Produce a concise payer-to-recipient settlement plan.
+- Save holiday data locally in SQLite.
+- Switch between light and dark appearance modes.
 
 ## Personal feature: holiday budgeting
 
 The personal feature is a currency-aware holiday budget. A user can set a
 budget for each holiday and see:
 
- the total amount used;
- the amount remaining or exceeded;
- the percentage of the budget consumed; and
- a bar chart showing spending by category.
+- the total amount used;
+- the amount remaining or exceeded;
+- the percentage of the budget consumed; and
+- a bar chart showing spending by category.
 
 Category totals are generated in
 [`Services/ExpenseAggregator.cs`, lines 8–15](Services/ExpenseAggregator.cs#L8).
@@ -64,16 +64,16 @@ When the display currency changes, the budget is converted and persisted at
 Generics provide type-safe collections and reusable calculation methods. The
 main examples are:
 
- `List<Person>` and `List<Expense>` in
+- `List<Person>` and `List<Expense>` in
   [`Models/ExpenseGroup.cs`, lines 8–9](Models/ExpenseGroup.cs#L8).
- `IReadOnlyList<Person>` for an expense's participants in
+- `IReadOnlyList<Person>` for an expense's participants in
   [`Models/Expense.cs`, line 13](Models/Expense.cs#L13).
- `IEnumerable<Person>`, `IEnumerable<Expense>`, and
+- `IEnumerable<Person>`, `IEnumerable<Expense>`, and
   `IReadOnlyList<Balance>` in
   [`Services/BalanceCalculator.cs`, lines 8–13](Services/BalanceCalculator.cs#L8).
- `Dictionary<string, decimal>` for currency rates in
+- `Dictionary<string, decimal>` for currency rates in
   [`Services/ExchangeRateService.cs`, lines 11–22](Services/ExchangeRateService.cs#L11).
- `Dictionary<Guid, Person>` for rebuilding related database records in
+- `Dictionary<Guid, Person>` for rebuilding related database records in
   [`Services/FairShareDatabase.cs`, lines 138–150](Services/FairShareDatabase.cs#L138).
 
 These generic types prevent, for example, an object that is not a `Person` from
